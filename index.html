@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Valentine’s Day ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI', cursive;
+}
+html,body{
+    width:100%;
+    height:100%;
+    overflow:hidden;
+}
+.typewriter p {
+    overflow: hidden;
+    white-space: nowrap;
+    border-right: 2px solid rgba(0,0,0,0.5);
+    width: 0;
+    text-align: center;
+    animation: typing 3s steps(40, end) forwards, blink .8s infinite;
+    margin-bottom: 15px;
+}
+/* SURPRISE IMAGE PULSE + GLOW */
+.surprise-img{
+    animation: pulseGlow 2s infinite ease-in-out;
+}
+.burst-heart{
+    position:fixed;
+    font-size:26px;
+    animation: burst 1.6s ease-out forwards;
+    pointer-events:none;
+}
+
+@keyframes burst{
+    from{
+        transform: translate(0,0) scale(0.5);
+        opacity:1;
+    }
+    to{
+        transform: translate(var(--x), var(--y)) scale(1.5);
+        opacity:0;
+    }
+}
+
+@keyframes pulseGlow{
+    0%{
+        transform: scale(1);
+        box-shadow: 0 0 20px rgba(255,105,180,0.6);
+    }
+    50%{
+        transform: scale(1.08);
+        box-shadow: 0 0 45px rgba(255,105,180,1);
+    }
+    100%{
+        transform: scale(1);
+        box-shadow: 0 0 20px rgba(255,105,180,0.6);
+    }
+}
+
+@keyframes typing {
+    from { width: 0 }
+    to { width: 100% }
+}
+
+@keyframes blink {
+    50% { border-color: transparent }
+}
+
+/* VIDEO */
+video{
+    position:fixed;
+    inset:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    z-index:-2;
+}
+.overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.55);
+    z-index:-1;
+}
+
+/* SECTIONS */
+.section{
+    display:none;
+    height:100vh;
+    color:white;
+    text-align:center;
+    padding:20px;
+}
+.section.active{
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+}
+.heart{
+    position:fixed;
+    font-size:24px;
+    animation:floatUp 4s linear forwards;
+    pointer-events:none;
+}
+
+@keyframes floatUp{
+    0%{
+        transform:translateY(0) scale(1);
+        opacity:1;
+    }
+    100%{
+        transform:translateY(-150px) scale(1.4);
+        opacity:0;
+    }
+}
+
+/* BUTTONS */
+button{
+    padding:14px 26px;
+    font-size:18px;
+    border:none;
+    border-radius:30px;
+    cursor:pointer;
+    background:#ff4d6d;
+    color:white;
+    margin-top:20px;
+}
+button:hover{
+    background:#ff1e4d;
+}
+
+/* OPTIONS */
+.options{
+    display:flex;
+    gap:20px;
+    justify-content:center;
+    margin-top:30px;
+    position:relative;
+}
+#wrong2,#runBtn{
+    position:relative;
+}
+
+/* PHOTO BOX */
+.photo-box{
+    width:260px;
+    height:320px;
+    background:white;
+    padding:10px 10px 30px;
+    border-radius:12px;
+    box-shadow:0 10px 25px rgba(255,105,135,0.6);
+    opacity:0;
+    transform:scale(0.8);
+    transition:0.5s ease;
+    cursor:pointer;
+}
+.photo-box.show{
+    opacity:1;
+    transform:scale(1);
+}
+.photo-box img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    border-radius:8px;
+}
+
+/* HEARTS */
+.heart{
+    position:fixed;
+    font-size:24px;
+    animation:float 3s linear forwards;
+}
+@keyframes float{
+    from{transform:translateY(0);opacity:1}
+    to{transform:translateY(-120px);opacity:0}
+}
+
+/* LETTER */
+.letter{
+    background:rgba(255,199,199,0.85);
+    color:#333;
+    padding:30px;
+    border-radius:15px;
+    max-width:600px;
+    line-height:1.8;
+    font-size:18px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- VIDEO -->
+<video autoplay muted loop>
+    <source src="video.mp4" type="video/mp4">
+</video>
+<div class="overlay"></div>
+
+<!-- MUSIC -->
+<audio id="music" loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<!-- SECTION 1 -->
+<div class="section active" id="s1">
+    <h1>Welcome Babyyyy 💖</h1>
+    <p style="margin-top:15px;">Ready for a little love journey?</p>
+    <button onclick="start()">Start 💘</button>
+</div>
+
+<!-- SECTION 2 -->
+<div class="section" id="s3">
+    <h2>Who loves more? 😌❤️</h2>
+    <div class="options">
+        <button id="wrong2">You 😏</button>
+        <button onclick="show('s4')">Both 💑</button>
+    </div>
+</div>
+
+<!-- SECTION 3 -->
+<div class="section" id="s4">
+    <h2>Enter the secret word 🔐</h2>
+
+    <input id="pass"
+           placeholder="Hint: Who I'm to you? 🦢"
+           style="padding:10px;border-radius:20px;border:none;text-align:center;margin-top:10px;">
+
+    <button onclick="unlock()">Unlock 💖</button>
+
+    <div class="photo-box" id="photoBox" onclick="nextPhoto()">
+        <img id="slide" src="photo1.jpeg">
+    </div>
+
+    <p style="margin-top:10px;font-size:14px;opacity:0.8;">
+        Tap the photo to see more memories 💞
+    </p>
+
+    <button id="continueBtn" style="margin-top:15px; display:none;" onclick="show('s6')">
+    Continue 💕
+</button>
+
+</div>
+
+<!-- SECTION 4 -->
+<div class="section" id="s6">
+    <h1>Will you be my Valentine? 💍❤️</h1>
+    <div class="options">
+        <button onclick="acceptLove()">YES 😍</button>
+        <button id="runBtn">NO 🙃</button>
+    </div>
+</div>
+
+<!-- FINAL -->
+<div class="section" id="s7">
+    <div class="letter typewriter">
+        <p>My Dearest Love, 💕</p><br>
+        <p>
+            You are the place my heart runs to when the world feels heavy.<br>
+            In your love, I found peace, safety, <br>
+            and a home where I never want to leave.
+        </p><br>
+        <p>
+            I didn’t plan on falling for you… but here <br>
+            I am, completely, happily yours 😌❤️
+        </p><br>
+        <p>
+            Thank you for choosing me, for loving me, <br>
+            and for being my forever 🦢
+        </p><br>
+        <p>
+            With all my heart,<br>
+            I'm Always yours!!!<br>
+            – Jiya Sudharshan ❤️
+        </p>
+    </div>
+
+    <button onclick="showSurprise()">Click here !!! 😚</button>
+</div>
+
+<!-- SURPRISE -->
+<div id="surprise"
+     style="position:fixed; inset:0; background:rgba(45,38,38,0.8);
+            display:none; justify-content:center; align-items:center;
+            z-index:999; flex-direction:column; color:white; text-align:center;">
+    <img src="photo5.jpeg" class="surprise-img"
+         style="width:260px;border-radius:15px;box-shadow:0 0 30px pink;">
+    <p style="margin-top:20px;font-size:20px;max-width:500px;">
+        No matter where life takes us,<br>
+        This heart will always choose you 💖<br><br>
+        You are my Today, my Tomorrow,<br>
+        and My Forever Valentine 🧿❤️💋
+    </p>
+</div>
+
+<script>
+
+const photos = ["photo1.jpeg","photo2.jpeg","photo3.jpeg","photo4.jpeg"];
+let index = 0;
+let viewed = new Set();
+
+/* PHOTO CLICK */
+function nextPhoto(){
+    viewed.add(index);
+    index = (index + 1) % photos.length;
+    document.getElementById("slide").src = photos[index];
+
+    if(viewed.size === photos.length){
+        document.getElementById("continueBtn").style.display = "inline-block";
+    }
+}
+
+function burstHearts(){
+    const centerX = window.innerWidth / 2;
+    const centerY = window.innerHeight / 2;
+
+    for(let i=0;i<25;i++){
+        const h = document.createElement("div");
+        h.className = "burst-heart";
+        h.innerHTML = ["❤️","💖","💘","💕"][Math.floor(Math.random()*4)];
+
+        const x = (Math.random() - 0.5) * 400;
+        const y = (Math.random() - 0.5) * 400;
+
+        h.style.left = centerX + "px";
+        h.style.top = centerY + "px";
+        h.style.setProperty("--x", x + "px");
+        h.style.setProperty("--y", y + "px");
+
+        document.body.appendChild(h);
+        setTimeout(()=>h.remove(),1600);
+    }
+}
+
+
+function start(){
+    document.getElementById("music").play().catch(()=>{});
+    show("s3");
+}
+
+function unlock(){
+    if(document.getElementById("pass").value.toLowerCase() !== "swan"){
+        alert("Correct ah solraaa buttermavaneh 😘");
+        return;
+    }
+    document.getElementById("photoBox").classList.add("show");
+}
+
+
+function show(id){
+    document.querySelectorAll(".section")
+        .forEach(s => s.classList.remove("active"));
+    document.getElementById(id).classList.add("active");
+}
+
+function move(btn){
+    btn.style.position = "absolute";
+    btn.style.left = Math.random()*300 - 150 + "px";
+    btn.style.top  = Math.random()*200 - 100 + "px";
+}
+
+wrong2.addEventListener("mouseenter",()=>move(wrong2));
+runBtn.addEventListener("mouseenter",()=>move(runBtn));
+
+let heartInterval;
+
+/* HEART POP EFFECT */
+function startHeartRain(){
+    heartInterval = setInterval(()=>{
+        const h = document.createElement("div");
+        h.className = "heart";
+        h.innerHTML = ["❤️","💖","💘","💕"][Math.floor(Math.random()*4)];
+        h.style.left = Math.random()*100 + "vw";
+        h.style.bottom = "0";
+        document.body.appendChild(h);
+
+        setTimeout(()=>h.remove(),4000);
+    },300);
+}
+
+
+function acceptLove(){
+    show("s7");
+    for(let i=0;i<40;i++){
+        const h=document.createElement("div");
+        h.className="heart";
+        h.innerHTML="❤️";
+        h.style.left=Math.random()*100+"vw";
+        h.style.bottom="0";
+        document.body.appendChild(h);
+        setTimeout(()=>h.remove(),3000);
+    }
+}
+
+function showSurprise(){
+    const surprise = document.getElementById("surprise");
+    surprise.style.display = "flex";
+
+    burstHearts();      // hearts explode from center
+    startHeartRain();   // continuous floating hearts
+}
+
+
+</script>
+
+</body>
+</html>
